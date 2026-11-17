@@ -1,0 +1,231 @@
+
+"use client";
+
+import { useState } from "react";
+
+export default function ContactPage() {
+    const [formData, setFormData] = useState({
+        fullName: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+    });
+
+    const [submitted, setSubmitted] = useState(false);
+
+    function handleChange(event) {
+        const { name, value } = event.target;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value,
+        }));
+
+        setSubmitted(false);
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        console.log("Contact enquiry:", formData);
+
+        setSubmitted(true);
+
+        setFormData({
+            fullName: "",
+            email: "",
+            phone: "",
+            subject: "",
+            message: "",
+        });
+    }
+
+    return (
+        <section className="bg-background px-6 py-20 md:py-28">
+            <div className="mx-auto max-w-6xl">
+
+                {/* Page Heading */}
+                <div className="text-center">
+                    <p className="text-sm font-medium uppercase tracking-[0.3em] text-mauve">
+                        Get In Touch
+                    </p>
+
+                    <h1 className="mt-4 text-4xl font-semibold text-plum md:text-5xl">
+                        We'd Love to Hear From You
+                    </h1>
+
+                    <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-charcoal/70">
+                        Have a question about our collections or need help
+                        with an order? We'd be happy to hear from you.
+                    </p>
+                </div>
+
+                {/* Contact Options */}
+                <div className="mt-16 grid gap-8 md:grid-cols-3">
+                    {[
+                        {
+                            title: "WhatsApp",
+                            description:
+                                "Reach out to us directly for enquiries and assistance with your orders.",
+                            placeholder: "WhatsApp contact coming soon",
+                        },
+                        {
+                            title: "Instagram",
+                            description:
+                                "Follow IQMA Fashion World for new styles, fashion inspiration and updates.",
+                            placeholder: "Instagram link coming soon",
+                        },
+                        {
+                            title: "TikTok",
+                            description:
+                                "Discover our latest fashion pieces, styles and behind-the-scenes content.",
+                            placeholder: "TikTok link coming soon",
+                        },
+                    ].map((contact) => (
+                        <div key={contact.title} className="bg-cream p-8">
+                            <h2 className="text-xl font-semibold text-plum">
+                                {contact.title}
+                            </h2>
+
+                            <p className="mt-3 text-sm leading-7 text-charcoal/70">
+                                {contact.description}
+                            </p>
+
+                            <p className="mt-5 text-sm font-medium text-mauve">
+                                {contact.placeholder}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Contact Form */}
+                <div className="mt-20 grid gap-12 md:grid-cols-2">
+
+                    <div>
+                        <p className="text-sm font-medium uppercase tracking-[0.3em] text-mauve">
+                            Send Us a Message
+                        </p>
+
+                        <h2 className="mt-4 text-3xl font-semibold leading-tight text-plum md:text-4xl">
+                            Let's Talk About Your Next Favourite Style.
+                        </h2>
+
+                        <p className="mt-6 text-base leading-8 text-charcoal/70">
+                            Whether you have a question about a product,
+                            need assistance with an order or simply want
+                            to make an enquiry, send us a message.
+                        </p>
+                    </div>
+
+                    <form
+                        onSubmit={handleSubmit}
+                        className="space-y-6 bg-cream p-8 md:p-10"
+                    >
+                        {/* Full Name */}
+                        <div>
+                            <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-plum">
+                                Full Name
+                            </label>
+
+                            <input
+                                id="fullName"
+                                name="fullName"
+                                type="text"
+                                value={formData.fullName}
+                                onChange={handleChange}
+                                placeholder="Enter your full name"
+                                required
+                                className="w-full border border-plum/20 bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-plum"
+                            />
+                        </div>
+
+                        {/* Email */}
+                        <div>
+                            <label htmlFor="email" className="mb-2 block text-sm font-medium text-plum">
+                                Email Address (Optional)
+                            </label>
+
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                placeholder="Enter your email address"
+                                className="w-full border border-plum/20 bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-plum"
+                            />
+                        </div>
+
+                        {/* Phone */}
+                        <div>
+                            <label htmlFor="phone" className="mb-2 block text-sm font-medium text-plum">
+                                Phone Number
+                            </label>
+
+                            <input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                value={formData.phone}
+                                onChange={handleChange}
+                                placeholder="Enter your phone number"
+                                className="w-full border border-plum/20 bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-plum"
+                            />
+                        </div>
+
+                        {/* Subject */}
+                        <div>
+                            <label htmlFor="subject" className="mb-2 block text-sm font-medium text-plum">
+                                Subject
+                            </label>
+
+                            <input
+                                id="subject"
+                                name="subject"
+                                type="text"
+                                value={formData.subject}
+                                onChange={handleChange}
+                                placeholder="What is your enquiry about?"
+                                required
+                                className="w-full border border-plum/20 bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-plum"
+                            />
+                        </div>
+
+                        {/* Message */}
+                        <div>
+                            <label htmlFor="message" className="mb-2 block text-sm font-medium text-plum">
+                                Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                value={formData.message}
+                                onChange={handleChange}
+                                placeholder="Write your message here..."
+                                required
+                                className="w-full resize-none border border-plum/20 bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-plum"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="w-full bg-plum px-8 py-4 text-sm font-medium text-cream transition-colors hover:bg-mauve"
+                        >
+                            Send Message
+                        </button>
+
+                        {submitted && (
+                            <p className="text-sm font-medium text-plum">
+                                Your form is working! Message delivery will be available once we connect the backend.
+                            </p>
+                        )}
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    );
+}
