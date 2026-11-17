@@ -46,8 +46,9 @@ export default async function ProductDetailsPage({ params }) {
                     </h1>
 
                     <p className="mt-6 text-2xl font-semibold text-plum">
-                        ₦{product.price.toLocaleString("en-NG")}
-                    </p>
+                        {product.price !== null
+                            ? `₦${product.price.toLocaleString("en-NG")}`
+                            : "Price available on enquiry"}                    </p>
 
                     <p className="mt-6 text-base leading-8 text-charcoal/70">
                         {product.description}

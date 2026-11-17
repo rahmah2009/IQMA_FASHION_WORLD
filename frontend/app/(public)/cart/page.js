@@ -73,6 +73,26 @@ export default function CartPage() {
                                 </div>
                             </div>
                         ))}
+
+                        {/* Cart Subtotal */}
+                        <div className="mt-10 border-t border-plum/20 pt-6 text-right">
+                            <p className="text-sm text-charcoal/70">
+                                Subtotal
+                            </p>
+
+                            <p className="mt-2 text-2xl font-semibold text-plum">
+                                ₦{cartItems
+                                    .reduce(
+                                        (total, item) => total + item.price * item.quantity,
+                                        0
+                                    )
+                                    .toLocaleString("en-NG")}
+                            </p>
+
+                            <p className="mt-3 text-xs text-charcoal/60">
+                                Delivery fees are calculated separately based on your location.
+                            </p>
+                        </div>
                     </div>
                 )}
 

@@ -93,7 +93,9 @@ export default function CollectionsPage() {
                                 </p>
 
                                 <p className="mt-3 font-semibold text-plum">
-                                    ₦{product.price.toLocaleString("en-NG")}
+                                    {product.price !== null
+                                        ? `₦${product.price.toLocaleString("en-NG")}`
+                                        : "Price available on enquiry"}
                                 </p>
                                 <Link
                                     href={`/products/${product.slug}`}
