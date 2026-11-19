@@ -1,12 +1,53 @@
 
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useState,
+    startTransition,
+} from "react";
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState([]);
+    const [isLoaded, setIsLoaded] = useState(false);
+
+    // Restore saved cart
+    useEffect(() => {
+        let savedItems = [];
+
+        try {
+            const savedCart = localStorage.getItem("iqma_cart");
+
+            if (savedCart) {
+                savedItems = JSON.parse(savedCart);
+
+                if (!Array.isArray(savedItems)) {
+                    savedItems = [];
+                }
+            }
+        } catch (error) {
+            console.error("Unable to restore cart:", error);
+        }
+
+        startTransition(() => {
+            setCartItems(savedItems);
+            setIsLoaded(true);
+        });
+    }, []);
+
+    // Persist cart changes
+    useEffect(() => {
+        if (!isLoaded) return;
+
+        localStorage.setItem(
+            "iqma_cart",
+            JSON.stringify(cartItems)
+        );
+    }, [cartItems, isLoaded]);
 
     function addToCart(product) {
         setCartItems((previousItems) => {
@@ -29,9 +70,40 @@ export function CartProvider({ children }) {
         });
     }
 
+    function updateQuantity(id, change) {
+        setCartItems((previousItems) =>
+            previousItems
+                .map((item) =>
+                    item.id === id
+                        ? {
+                            ...item,
+                            quantity: item.quantity + change,
+                        }
+                        : item
+                )
+                .filter((item) => item.quantity > 0)
+        );
+    }
+
+    function removeFromCart(id) {
+        setCartItems((previousItems) =>
+            previousItems.filter((item) => item.id !== id)
+        );
+    }
+
+    function clearCart() {
+        setCartItems([]);
+    }
+
     return (
         <CartContext.Provider
-            value={{ cartItems, addToCart }}
+            value={{
+                cartItems,
+                addToCart,
+                updateQuantity,
+                removeFromCart,
+                clearCart,
+            }}
         >
             {children}
         </CartContext.Provider>

@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 export default function AboutSection() {
@@ -8,10 +9,12 @@ export default function AboutSection() {
 
         {/* Brand Image */}
         <div className="relative min-h-[450px] overflow-hidden bg-mauve/20">
-          <img
+          <Image
             src="/images/products/ready-to-wear-09.webp"
             alt="A fashion design from IQMA Fashion World"
-            className="absolute inset-0 h-full w-full object-cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
           />
         </div>
 

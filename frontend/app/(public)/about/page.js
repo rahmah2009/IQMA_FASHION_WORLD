@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 
 const values = [
   {
@@ -43,10 +44,12 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
 
           <div className="relative aspect-[4/5] overflow-hidden bg-mauve/20">
-            <img
+            <Image
               src="/images/products/ready-to-wear-17.webp"
               alt="Fashion from IQMA Fashion World"
-              className="h-full w-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
             />
           </div>
 

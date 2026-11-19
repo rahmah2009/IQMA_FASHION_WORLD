@@ -3,6 +3,33 @@
 
 import { useState } from "react";
 
+const contactOptions = [
+    {
+        title: "WhatsApp",
+        description:
+            "Reach out to us directly for enquiries and assistance with your orders.",
+        label: "+234 706 917 8897",
+        href: "https://wa.me/2347069178897",
+        action: "Chat with us",
+    },
+    {
+        title: "Instagram",
+        description:
+            "Follow IQMA Fashion World for new styles, fashion inspiration and updates.",
+        label: "@iqmafashionworld",
+        href: "https://www.instagram.com/iqmafashionworld/",
+        action: "Follow us",
+    },
+    {
+        title: "TikTok",
+        description:
+            "Discover our latest fashion pieces, styles and behind-the-scenes content.",
+        label: "@iqmafashionworld",
+        href: "https://www.tiktok.com/@iqmafashionworld",
+        action: "Watch our videos",
+    },
+];
+
 export default function ContactPage() {
     const [formData, setFormData] = useState({
         fullName: "",
@@ -52,38 +79,22 @@ export default function ContactPage() {
                     </p>
 
                     <h1 className="mt-4 text-4xl font-semibold text-plum md:text-5xl">
-                        We'd Love to Hear From You
+                        We&apos;d Love to Hear From You
                     </h1>
 
                     <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-charcoal/70">
                         Have a question about our collections or need help
-                        with an order? We'd be happy to hear from you.
+                        with an order? We&apos;d be happy to hear from you.
                     </p>
                 </div>
 
                 {/* Contact Options */}
                 <div className="mt-16 grid gap-8 md:grid-cols-3">
-                    {[
-                        {
-                            title: "WhatsApp",
-                            description:
-                                "Reach out to us directly for enquiries and assistance with your orders.",
-                            placeholder: "WhatsApp contact coming soon",
-                        },
-                        {
-                            title: "Instagram",
-                            description:
-                                "Follow IQMA Fashion World for new styles, fashion inspiration and updates.",
-                            placeholder: "Instagram link coming soon",
-                        },
-                        {
-                            title: "TikTok",
-                            description:
-                                "Discover our latest fashion pieces, styles and behind-the-scenes content.",
-                            placeholder: "TikTok link coming soon",
-                        },
-                    ].map((contact) => (
-                        <div key={contact.title} className="bg-cream p-8">
+                    {contactOptions.map((contact) => (
+                        <div
+                            key={contact.title}
+                            className="bg-cream p-8"
+                        >
                             <h2 className="text-xl font-semibold text-plum">
                                 {contact.title}
                             </h2>
@@ -93,8 +104,17 @@ export default function ContactPage() {
                             </p>
 
                             <p className="mt-5 text-sm font-medium text-mauve">
-                                {contact.placeholder}
+                                {contact.label}
                             </p>
+
+                            <a
+                                href={contact.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-5 inline-block text-sm font-semibold text-plum underline underline-offset-4 transition-colors hover:text-mauve"
+                            >
+                                {contact.action} →
+                            </a>
                         </div>
                     ))}
                 </div>
@@ -108,7 +128,7 @@ export default function ContactPage() {
                         </p>
 
                         <h2 className="mt-4 text-3xl font-semibold leading-tight text-plum md:text-4xl">
-                            Let's Talk About Your Next Favourite Style.
+                            Let&apos;s Talk About Your Next Favourite Style.
                         </h2>
 
                         <p className="mt-6 text-base leading-8 text-charcoal/70">
@@ -124,7 +144,10 @@ export default function ContactPage() {
                     >
                         {/* Full Name */}
                         <div>
-                            <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-plum">
+                            <label
+                                htmlFor="fullName"
+                                className="mb-2 block text-sm font-medium text-plum"
+                            >
                                 Full Name
                             </label>
 
@@ -142,7 +165,10 @@ export default function ContactPage() {
 
                         {/* Email */}
                         <div>
-                            <label htmlFor="email" className="mb-2 block text-sm font-medium text-plum">
+                            <label
+                                htmlFor="email"
+                                className="mb-2 block text-sm font-medium text-plum"
+                            >
                                 Email Address (Optional)
                             </label>
 
@@ -159,7 +185,10 @@ export default function ContactPage() {
 
                         {/* Phone */}
                         <div>
-                            <label htmlFor="phone" className="mb-2 block text-sm font-medium text-plum">
+                            <label
+                                htmlFor="phone"
+                                className="mb-2 block text-sm font-medium text-plum"
+                            >
                                 Phone Number
                             </label>
 
@@ -176,7 +205,10 @@ export default function ContactPage() {
 
                         {/* Subject */}
                         <div>
-                            <label htmlFor="subject" className="mb-2 block text-sm font-medium text-plum">
+                            <label
+                                htmlFor="subject"
+                                className="mb-2 block text-sm font-medium text-plum"
+                            >
                                 Subject
                             </label>
 
@@ -194,7 +226,10 @@ export default function ContactPage() {
 
                         {/* Message */}
                         <div>
-                            <label htmlFor="message" className="mb-2 block text-sm font-medium text-plum">
+                            <label
+                                htmlFor="message"
+                                className="mb-2 block text-sm font-medium text-plum"
+                            >
                                 Message
                             </label>
 
@@ -219,7 +254,8 @@ export default function ContactPage() {
 
                         {submitted && (
                             <p className="text-sm font-medium text-plum">
-                                Your form is working! Message delivery will be available once we connect the backend.
+                                Your form is working! Message delivery will
+                                be available once we connect the backend.
                             </p>
                         )}
                     </form>

@@ -1,7 +1,7 @@
 
 import { products } from "@/constants/products";
 import Link from "next/link";
-import { useCart } from "@/context/CartContext";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/storefront/AddToCartButton";
 
@@ -29,10 +29,12 @@ export default async function ProductDetailsPage({ params }) {
             <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
 
                 <div className="relative aspect-[4/5] overflow-hidden bg-mauve/20">
-                    <img
+                    <Image
                         src={product.image}
                         alt={product.name}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
                     />
                 </div>
 

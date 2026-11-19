@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
@@ -28,11 +29,15 @@ export default function Hero() {
                         Explore Collections
                     </Link>
                 </div>
+
                 <div className="relative min-h-[420px] overflow-hidden bg-mauve/20">
-                    <img
+                    <Image
                         src="/images/products/ready-to-wear-03.webp"
                         alt="Fashion from IQMA Fashion World"
-                        className="h-full min-h-[420px] w-full object-cover"
+                        fill
+                        priority
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
                     />
                 </div>
 

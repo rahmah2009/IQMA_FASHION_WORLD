@@ -1,4 +1,6 @@
 "use client";
+
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { products } from "@/constants/products";
@@ -68,10 +70,12 @@ export default function CollectionsPage() {
                                 className="block"
                             >
                                 <div className="relative aspect-[4/5] overflow-hidden bg-mauve/20">
-                                    <img
+                                    <Image
                                         src={product.image}
                                         alt={product.name}
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                     <span className="absolute bottom-4 left-4 bg-background/90 px-4 py-2 text-xs font-medium uppercase tracking-wider text-plum">
                                         {product.category}

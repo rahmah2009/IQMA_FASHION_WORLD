@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 const collections = [
@@ -54,10 +55,12 @@ export default function FeaturedCollections() {
                                 className="block"
                             >
                                 <div className="relative aspect-[4/5] overflow-hidden bg-mauve/20">
-                                    <img
+                                    <Image
                                         src={collection.image}
                                         alt={collection.name}
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 33vw"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
                             </Link>
