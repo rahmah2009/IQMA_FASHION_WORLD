@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -59,6 +60,7 @@ export default function Navbar() {
       {/* Navigation Bar */}
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
+        {/* Logo */}
         <Link
           href="/"
           className="text-2xl font-semibold tracking-[0.15em] text-plum"
@@ -79,13 +81,25 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Desktop Cart */}
-        <Link
-          href="/cart"
-          className="hidden text-sm font-medium text-plum md:block"
-        >
-          Cart
-        </Link>
+        {/* Desktop Account and Cart */}
+        <div className="hidden items-center gap-6 md:flex">
+
+          <Link
+            href="/account"
+            className="flex items-center gap-2 text-sm font-medium text-plum transition-colors hover:text-mauve"
+          >
+            <UserRound size={18} />
+            My Account
+          </Link>
+
+          <Link
+            href="/cart"
+            className="text-sm font-medium text-plum transition-colors hover:text-mauve"
+          >
+            Cart
+          </Link>
+
+        </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -105,17 +119,29 @@ export default function Navbar() {
       {menuOpen && (
         <div className="border-t border-plum/10 px-6 py-5 md:hidden">
           <div className="flex flex-col gap-5">
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-sm text-charcoal hover:text-mauve"
+                className="text-sm text-charcoal transition-colors hover:text-mauve"
               >
                 {link.label}
               </Link>
             ))}
 
+            {/* Mobile Account Link */}
+            <Link
+              href="/account"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2 text-sm font-medium text-plum"
+            >
+              <UserRound size={18} />
+              My Account
+            </Link>
+
+            {/* Mobile Cart Link */}
             <Link
               href="/cart"
               onClick={() => setMenuOpen(false)}
@@ -123,9 +149,11 @@ export default function Navbar() {
             >
               Cart
             </Link>
+
           </div>
         </div>
       )}
+
     </header>
   );
 }
