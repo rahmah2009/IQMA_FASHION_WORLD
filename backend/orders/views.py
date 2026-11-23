@@ -1,4 +1,3 @@
-
 import secrets
 from datetime import datetime
 from decimal import Decimal
@@ -8,6 +7,9 @@ from django.db import transaction
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticated
+
 
 from products.models import Product
 
@@ -33,6 +35,7 @@ def calculate_delivery_fee(delivery_location):
 
 
 class CreateOrderView(APIView):
+    permission_classes = [AllowAny]
 
     def post(self, request):
 
@@ -91,7 +94,9 @@ class CreateOrderView(APIView):
                 or quantity <= 0
             ):
                 return Response(
-                    {"error": "Each item needs a valid product_id and positive quantity."},
+                    {
+                        "error": "Each item needs a valid product_id and positive quantity."
+                    },
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
@@ -109,13 +114,15 @@ class CreateOrderView(APIView):
             line_total = product.price * quantity
             subtotal += line_total
 
-            validated_items.append({
-                "product": product,
-                "product_name": product.name,
-                "unit_price": product.price,
-                "quantity": quantity,
-                "line_total": line_total,
-            })
+            validated_items.append(
+                {
+                    "product": product,
+                    "product_name": product.name,
+                    "unit_price": product.price,
+                    "quantity": quantity,
+                    "line_total": line_total,
+                }
+            )
 
         total = subtotal + Decimal(str(delivery_fee))
 
@@ -133,10 +140,9 @@ class CreateOrderView(APIView):
                 total=total,
             )
 
-            OrderItem.objects.bulk_create([
-                OrderItem(order=order, **item)
-                for item in validated_items
-            ])
+            OrderItem.objects.bulk_create(
+                [OrderItem(order=order, **item) for item in validated_items]
+            )
 
             OrderStatusHistory.objects.create(
                 order=order,
@@ -148,3 +154,15 @@ class CreateOrderView(APIView):
             OrderSerializer(order).data,
             status=status.HTTP_201_CREATED,
         )
+
+
+class CustomerOrderHistoryView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        orders = Order.objects.filter(customer=request.user).order_by("-created_at")
+
+        serializer = OrderSerializer(orders, many=True)
+
+        return Response(serializer.data)

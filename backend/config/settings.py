@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "products",
     "orders",
     "rest_framework.authtoken",
+    "customer_accounts",
 ]
 
 MIDDLEWARE = [
