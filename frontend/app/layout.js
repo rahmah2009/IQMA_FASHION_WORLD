@@ -16,8 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "IQMA Fashion World",
   description: "Elegance in Every Stitch.",
+  icons: {
+    icon: "/iqma-avatar-optimized.png",
+  },
 };
-
 export default function RootLayout({ children }) {
   return (
     <html
