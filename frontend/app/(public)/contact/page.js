@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiRequest } from "@/services/api";
 
 const contactOptions = [
     {
@@ -40,6 +41,8 @@ export default function ContactPage() {
     });
 
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState("");
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -52,20 +55,30 @@ export default function ContactPage() {
         setSubmitted(false);
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+        setSubmitting(true);
+        setError("");
+        setSubmitted(false);
 
-        console.log("Contact enquiry:", formData);
-
-        setSubmitted(true);
-
-        setFormData({
-            fullName: "",
-            email: "",
-            phone: "",
-            subject: "",
-            message: "",
-        });
+        try {
+            await apiRequest("/api/orders/contact/", {
+                method: "POST",
+                body: JSON.stringify({
+                    full_name: formData.fullName,
+                    email: formData.email,
+                    phone: formData.phone,
+                    subject: formData.subject,
+                    message: formData.message,
+                }),
+            });
+            setSubmitted(true);
+            setFormData({ fullName: "", email: "", phone: "", subject: "", message: "" });
+        } catch (err) {
+            setError(err.message || "Your message could not be sent. Please contact us on WhatsApp.");
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -252,7 +265,7 @@ export default function ContactPage() {
                             Send Message
                         </button>
 
-                        {submitted && (
+                        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}\n\n                        {submitted && (
                             <p className="text-sm font-medium text-plum">
                                 Your form is working! Message delivery will
                                 be available once we connect the backend.
