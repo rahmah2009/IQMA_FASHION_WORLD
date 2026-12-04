@@ -47,7 +47,7 @@ export default function RegisterPage() {
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <button disabled={busy} className="w-full bg-plum px-6 py-3 text-sm font-medium text-white disabled:opacity-60">{busy ? "Creating account..." : "Create account"}</button>
         </form>
-        <p className="mt-6 text-sm text-charcoal/70">Already registered? <Link href={`/login${typeof window !== "undefined" ? window.location.search : ""}`} className="font-medium text-mauve underline">Sign in</Link></p>
+        <p className="mt-6 text-sm text-charcoal/70">Already registered? <Link href="/login" className="font-medium text-mauve underline">Sign in</Link></p>
       </div>
     </section>
   );
