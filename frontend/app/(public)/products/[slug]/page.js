@@ -8,8 +8,6 @@ import { products as localProducts } from "@/constants/products";
 import { apiRequest, normaliseProduct } from "@/services/api";
 import AddToCartButton from "@/components/storefront/AddToCartButton";
 
-export const instant = false;
-
 function ProductDetailsContent() {
   const { slug } = useParams();
   const [product, setProduct] = useState(() => localProducts.find((item) => item.slug === slug) || null);
