@@ -52,6 +52,7 @@ export default function AccountPage() {
     try { await apiRequest("/api/auth/logout/", { method: "POST" }); } catch {}
     localStorage.removeItem("iqma_token");
     localStorage.removeItem("iqma_user");
+    window.dispatchEvent(new Event("iqma-auth-changed"));
     router.push("/");
   }
 
