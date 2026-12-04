@@ -1,3 +1,4 @@
+import django.db.models.deletion
 from django.db import migrations, models
 
 
@@ -7,6 +8,19 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.AlterModelOptions(
+            name="category",
+            options={"ordering": ["name"], "verbose_name_plural": "categories"},
+        ),
+        migrations.AlterModelOptions(
+            name="product",
+            options={"ordering": ["-created_at"]},
+        ),
+        migrations.AlterField(
+            model_name="product",
+            name="category",
+            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name="products", to="products.category"),
+        ),
         migrations.AddField(
             model_name="product",
             name="image",
