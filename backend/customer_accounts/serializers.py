@@ -56,8 +56,15 @@ class CustomerLoginSerializer(serializers.Serializer):
         username = attrs.get("username")
         password = attrs.get("password")
 
+        login_username = username
+        if "@" in username:
+            matching_users = User.objects.filter(email__iexact=username)
+            if matching_users.count() != 1:
+                raise serializers.ValidationError("Invalid username or password.")
+            login_username = matching_users.first().username
+
         user = authenticate(
-            username=username,
+            username=login_username,
             password=password,
         )
 
