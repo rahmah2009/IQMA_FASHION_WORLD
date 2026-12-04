@@ -35,7 +35,7 @@ def calculate_delivery_fee(delivery_location):
 
 
 class CreateOrderView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
 
