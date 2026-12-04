@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,7 +10,7 @@ import AddToCartButton from "@/components/storefront/AddToCartButton";
 
 export const instant = false;
 
-export default function ProductDetailsPage() {
+function ProductDetailsContent() {
   const { slug } = useParams();
   const [product, setProduct] = useState(() => localProducts.find((item) => item.slug === slug) || null);
   const [loading, setLoading] = useState(true);
@@ -60,5 +60,14 @@ export default function ProductDetailsPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+
+export default function ProductDetailsPage() {
+  return (
+    <Suspense fallback={<div className="px-6 py-32 text-center text-sm text-charcoal/60">Loading product...</div>}>
+      <ProductDetailsContent />
+    </Suspense>
   );
 }
