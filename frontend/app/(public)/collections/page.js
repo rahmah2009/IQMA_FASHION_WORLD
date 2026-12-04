@@ -11,7 +11,6 @@ const categories = ["All Products", "Ready to Wear", "Custom Designs", "Joggers 
 export default function CollectionsPage() {
   const [activeCategory, setActiveCategory] = useState("All Products");
   const [products, setProducts] = useState(localProducts);
-  const [source, setSource] = useState("local");
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
 
@@ -27,7 +26,6 @@ export default function CollectionsPage() {
       .then((data) => {
         if (!active || !Array.isArray(data)) return;
         setProducts(data.map(normaliseProduct));
-        setSource("api");
       })
       .catch(() => {
         // Keep the existing catalogue visible while the backend is being configured.
