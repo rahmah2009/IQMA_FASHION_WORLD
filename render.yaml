@@ -1,8 +1,17 @@
+databases:
+  - name: iqma-fashion-world-db
+    databaseName: iqma_fashion_world_db
+    user: iqma_fashion_world_db_user
+    plan: free
+    region: frankfurt
+
 services:
   - type: web
     name: iqma-fashion-world-api
     runtime: python
     plan: free
+    region: frankfurt
+    branch: feature/complete-storefront-backend
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate && python manage.py seed_catalog && gunicorn config.wsgi:application
@@ -15,6 +24,8 @@ services:
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
       - key: CORS_ALLOWED_ORIGINS
-        value: "https://iqma-fashion-world.vercel.app,https://iqma-fashion-world-fgnqzgleq-rahmahs-projects-d6738360.vercel.app"
+        value: "https://iqma-fashion-world.vercel.app,https://iqma-fashion-world-git-feature-edcd24-rahmahs-projects-d6738360.vercel.app,https://iqma-fashion-world-cczilmo11-rahmahs-projects-d6738360.vercel.app"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: iqma-fashion-world-db
+          property: connectionString
