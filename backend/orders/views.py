@@ -166,3 +166,48 @@ class CustomerOrderHistoryView(APIView):
         serializer = OrderSerializer(orders, many=True)
 
         return Response(serializer.data)
+
+from django.conf import settings
+from django.core.mail import send_mail
+from .models import ContactMessage
+
+
+class ContactMessageCreateView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        fields = ("full_name", "subject", "message")
+        missing = [field for field in fields if not str(request.data.get(field, "")).strip()]
+        if missing:
+            return Response(
+                {"error": f"Required fields: {', '.join(missing)}."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        message = ContactMessage.objects.create(
+            full_name=str(request.data["full_name"]).strip()[:150],
+            email=str(request.data.get("email", "")).strip(),
+            phone=str(request.data.get("phone", "")).strip()[:30],
+            subject=str(request.data["subject"]).strip()[:180],
+            message=str(request.data["message"]).strip(),
+        )
+
+        recipient = getattr(settings, "CONTACT_EMAIL", "")
+        if recipient:
+            send_mail(
+                subject=f"IQMA website enquiry: {message.subject}",
+                message=(
+                    f"From: {message.full_name}\\n"
+                    f"Email: {message.email or 'Not provided'}\\n"
+                    f"Phone: {message.phone or 'Not provided'}\\n\\n"
+                    f"{message.message}"
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[recipient],
+                fail_silently=True,
+            )
+
+        return Response(
+            {"message": "Your enquiry has been received. IQMA will be in touch."},
+            status=status.HTTP_201_CREATED,
+        )
