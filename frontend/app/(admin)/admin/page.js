@@ -136,6 +136,7 @@ export default function AdminDashboardPage() {
           <p className="mb-3 px-3 text-[10px] uppercase tracking-[0.22em] text-white/45">Workspace</p>
           <a href="#overview" className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-3 text-sm"><LayoutDashboard size={17}/> Overview</a>
           <a href="#orders" className="mt-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/75 hover:bg-white/10"><Package size={17}/> Orders</a>
+          <Link href="/admin/products" className="mt-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/75 hover:bg-white/10"><Package size={17}/> Products</Link>
           <a href="#messages" className="mt-1 flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/75 hover:bg-white/10"><Mail size={17}/> Messages <span className="ml-auto rounded-full bg-[#c5a46d] px-2 py-0.5 text-xs text-[#512b3a]">{summary?.unread_messages ?? 0}</span></a>
           <div className="mt-auto border-t border-white/10 pt-5">
             <Link href="/" className="block rounded-xl px-3 py-2 text-sm text-white/70 hover:bg-white/10">View storefront ↗</Link>
