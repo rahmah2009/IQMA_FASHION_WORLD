@@ -126,7 +126,7 @@ export default function AdminProductsPage() {
           <div>
             <Link href="/admin" className="mb-3 inline-flex items-center gap-2 text-sm text-[#987080] hover:text-[#512b3a]"><ArrowLeft size={16}/> Admin overview</Link>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#987080]">IQMA / Catalogue</p>
-            <h1 className="mt-2 text-2xl font-semibold text-[#512b3a] sm:text-3xl">Products & inventory</h1>
+            <h1 className="mt-2 text-2xl font-semibold text-[#512b3a] sm:text-3xl">Products & catalogue</h1>
             <p className="mt-1 text-sm text-[#292522]/60">Manage catalogue details and storefront visibility.</p>
           </div>
           <div className="flex gap-2">
