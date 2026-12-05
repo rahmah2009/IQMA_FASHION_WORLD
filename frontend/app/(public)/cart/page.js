@@ -247,6 +247,13 @@ export default function CartPage() {
                                         Continue Shopping
                                     </Link>
 
+                                    <Link
+                                        href="/checkout"
+                                        className="inline-block bg-plum px-6 py-3 text-sm font-medium text-cream transition-colors hover:bg-mauve"
+                                    >
+                                        Proceed to Checkout
+                                    </Link>
+
                                     <button
                                         type="button"
                                         onClick={clearCart}

@@ -1,22 +1,15 @@
-
 from django.urls import path
 
 from .views import (
-    CustomerRegistrationView,
     CustomerLoginView,
+    CustomerLogoutView,
+    CustomerMeView,
+    CustomerRegistrationView,
 )
 
 urlpatterns = [
-    path(
-        "register/",
-        CustomerRegistrationView.as_view(),
-        name="customer-register",
-    ),
-    path(
-        "login/",
-        CustomerLoginView.as_view(),
-        name="customer-login",
-    ),
+    path("register/", CustomerRegistrationView.as_view(), name="customer-register"),
+    path("login/", CustomerLoginView.as_view(), name="customer-login"),
+    path("me/", CustomerMeView.as_view(), name="customer-me"),
+    path("logout/", CustomerLogoutView.as_view(), name="customer-logout"),
 ]
-
-# c75d256ad319f34350cf48cb0af85e83f6a8d087

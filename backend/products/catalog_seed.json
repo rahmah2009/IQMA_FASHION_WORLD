@@ -1,0 +1,587 @@
+[
+  {
+    "id": 1,
+    "slug": "custom-design",
+    "name": "Zaya Golden Accent Evening Gown",
+    "price": 35000,
+    "description": "A graceful evening gown featuring elegant golden accents and a flowing silhouette.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-01.webp"
+  },
+  {
+    "id": 2,
+    "slug": "custom-design-02",
+    "name": "Classic Black Statement Dress",
+    "price": 30000,
+    "description": "A timeless black dress with a striking silhouette, perfect for elegant occasions.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-02.webp"
+  },
+  {
+    "id": 3,
+    "slug": "custom-design-03-jpg",
+    "name": "Ivory Elegance Gown",
+    "price": 40000,
+    "description": "A beautiful ivory gown with a flowing design for special occasions.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-03.jpg"
+  },
+  {
+    "id": 4,
+    "slug": "custom-design-03-webp",
+    "name": "Blush Pink Amara Occasion Dress",
+    "price": 30000,
+    "description": "A lovely blush pink outfit with a feminine and graceful appearance.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-03.webp"
+  },
+  {
+    "id": 5,
+    "slug": "custom-design-04",
+    "name": "Golden Line Maxi Gown",
+    "price": 35000,
+    "description": "A flowing maxi gown featuring attractive golden detailing.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-04.webp"
+  },
+  {
+    "id": 6,
+    "slug": "custom-design-05",
+    "name": "Zaya Crimson Flowing Gown",
+    "price": 30000,
+    "description": "A rich crimson gown with an elegant full-length design.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-05.webp"
+  },
+  {
+    "id": 7,
+    "slug": "custom-design-06",
+    "name": "Soft Roya Gathered Dress",
+    "price": 30000,
+    "description": "A soft grey dress featuring a gathered waist and relaxed silhouette.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-06.webp"
+  },
+  {
+    "id": 8,
+    "slug": "custom-design-07",
+    "name": "Ruby Evening Collection",
+    "price": 40000,
+    "description": "A striking ruby-coloured evening outfit with an elegant flowing design.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-07.webp"
+  },
+  {
+    "id": 9,
+    "slug": "custom-design-08",
+    "name": "Roya Rosewood Flowing Kaftan",
+    "price": 25000,
+    "description": "A comfortable rosewood-coloured kaftan with a relaxed, modest fit.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-08.webp"
+  },
+  {
+    "id": 10,
+    "slug": "custom-design-09",
+    "name": "Timeless Black Dress",
+    "price": 30000,
+    "description": "A classic black outfit with a simple and elegant appearance.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-09.webp"
+  },
+  {
+    "id": 11,
+    "slug": "custom-design-10",
+    "name": "Burgundy Modest Kaftan",
+    "price": 15000,
+    "description": "A beautiful burgundy kaftan designed for comfortable and modest dressing.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-10.webp"
+  },
+  {
+    "id": 12,
+    "slug": "custom-design-11",
+    "name": "Champagne Embellished Gown",
+    "price": 40000,
+    "description": "An elegant champagne-coloured gown with decorative detailing.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-11.webp"
+  },
+  {
+    "id": 13,
+    "slug": "custom-design-12",
+    "name": "Silver Grey Draped Dress",
+    "price": 30000,
+    "description": "A sophisticated grey dress with a relaxed draped silhouette.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-12.jpg"
+  },
+  {
+    "id": 14,
+    "slug": "custom-design-13",
+    "name": "IQMA Signature Style",
+    "price": 35000,
+    "description": "A distinctive IQMA design showcasing an elegant combination of styles.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-13.jpg"
+  },
+  {
+    "id": 15,
+    "slug": "custom-design-14",
+    "name": "Zaya Blush Princess Maxi Gown",
+    "price": 35000,
+    "description": "A graceful blush pink maxi gown with a flowing princess-inspired silhouette.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-14.webp"
+  },
+  {
+    "id": 16,
+    "slug": "custom-design-15",
+    "name": "Champagne Nala Luxe Gown",
+    "price": 40000,
+    "description": "A sophisticated champagne gown with an elegant fitted design.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-15.webp"
+  },
+  {
+    "id": 17,
+    "slug": "custom-design-16",
+    "name": "Ruby Glamour Collection",
+    "price": 35000,
+    "description": "A beautiful ruby-inspired outfit with a flowing occasion-wear look.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-16.webp"
+  },
+  {
+    "id": 18,
+    "slug": "custom-design-17",
+    "name": "Roya Rose Kaftan",
+    "price": 24000,
+    "description": "A relaxed dusty rose kaftan offering a graceful modest look.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-17.webp"
+  },
+  {
+    "id": 19,
+    "slug": "custom-design-18",
+    "name": "Burgundy Grace Kaftan",
+    "price": 15000,
+    "description": "A burgundy kaftan with a loose and elegant silhouette.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-18.webp"
+  },
+  {
+    "id": 20,
+    "slug": "custom-design-19",
+    "name": "Pink Dream Maxi Gown",
+    "price": 35000,
+    "description": "A lovely pink maxi gown with a flowing and feminine design.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-19.webp"
+  },
+  {
+    "id": 21,
+    "slug": "custom-design-20",
+    "name": "Lavender Nala Elegance Set",
+    "price": 30000,
+    "description": "A stylish lavender outfit with a coordinated look.",
+    "category": "Custom Designs",
+    "image": "/images/products/custom-design-20.webp"
+  },
+  {
+    "id": 22,
+    "slug": "joggers&top-01",
+    "name": "Purple Comfort Set",
+    "price": 25000,
+    "description": "A coordinated purple joggers and top set for comfortable everyday wear.",
+    "category": "Joggers And Top",
+    "image": "/images/products/joggers&top-01.webp"
+  },
+  {
+    "id": 23,
+    "slug": "joggers&top-02",
+    "name": "White Lounge Set",
+    "price": 25000,
+    "description": "A simple white two-piece set designed for relaxed everyday styling.",
+    "category": "Joggers And Top",
+    "image": "/images/products/joggers&top-02.webp"
+  },
+  {
+    "id": 24,
+    "slug": "joggers&top-03",
+    "name": "Black and White Casual Set",
+    "price": 25000,
+    "description": "A coordinated black and white casual set with a modern appearance.",
+    "category": "Joggers And Top",
+    "image": "/images/products/joggers&top-03.webp"
+  },
+  {
+    "id": 25,
+    "slug": "joggers&top-04",
+    "name": "Classic Everyday Set",
+    "price": 25000,
+    "description": "A versatile two-piece outfit suitable for relaxed everyday wear.",
+    "category": "Joggers And Top",
+    "image": "/images/products/joggers&top-04.webp"
+  },
+  {
+    "id": 26,
+    "slug": "ready-to-wear-01",
+    "name": "Selene Midnight Elegance Dress",
+    "price": 38000,
+    "description": "A stylish dark-toned dress with an elegant and timeless appearance.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-01.webp"
+  },
+  {
+    "id": 27,
+    "slug": "ready-to-wear-02",
+    "name": "Nova Sunshine Maxi Gown",
+    "price": 35000,
+    "description": "A beautiful yellow maxi gown with a flowing full-length silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-02.webp"
+  },
+  {
+    "id": 28,
+    "slug": "ready-to-wear-03",
+    "name": "Golden Glow Gown",
+    "price": 35000,
+    "description": "A vibrant yellow gown designed to make an elegant statement.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-03.webp"
+  },
+  {
+    "id": 29,
+    "slug": "ready-to-wear-04",
+    "name": "Roya Burgundy Fitted Dress",
+    "price": 30000,
+    "description": "A rich burgundy dress with a fitted silhouette and elegant detailing.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-04.webp"
+  },
+  {
+    "id": 30,
+    "slug": "ready-to-wear-05",
+    "name": "Rose Pink Kimono Modest Kaftan",
+    "price": 15000,
+    "description": "A relaxed rose pink kaftan offering comfortable modest styling.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-05.webp"
+  },
+  {
+    "id": 31,
+    "slug": "ready-to-wear-06",
+    "name": "Burgundy Flow Kimono Kaftan",
+    "price": 15000,
+    "description": "A flowing burgundy kaftan with a loose and comfortable fit.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-06.webp"
+  },
+  {
+    "id": 32,
+    "slug": "ready-to-wear-07",
+    "name": "Classic Black Kimono Kaftan",
+    "price": 15000,
+    "description": "A timeless black kaftan with a relaxed modest silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-07.webp"
+  },
+  {
+    "id": 33,
+    "slug": "ready-to-wear-09",
+    "name": "Roya Crimson Evening Gown",
+    "price": 35000,
+    "description": "A beautiful crimson gown with a graceful flowing design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-09.webp"
+  },
+  {
+    "id": 34,
+    "slug": "ready-to-wear-10",
+    "name": "Golden Print Piece",
+    "price": 35000,
+    "description": "A coordinated outfit featuring an attractive golden print.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-10.webp"
+  },
+  {
+    "id": 35,
+    "slug": "ready-to-wear-11",
+    "name": "Brown Statement Set",
+    "price": 40000,
+    "description": "A sophisticated brown and chocolate coordinated outfit.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-11.webp"
+  },
+  {
+    "id": 36,
+    "slug": "ready-to-wear-12",
+    "name": "Nova Burgundy Evening Dress",
+    "price": 30000,
+    "description": "An elegant burgundy dress suitable for special occasions.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-12.webp"
+  },
+  {
+    "id": 37,
+    "slug": "ready-to-wear-13",
+    "name": "Nala Elegance Dress",
+    "price": 30000,
+    "description": "A beautiful mocha-toned dress with a graceful silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-13.webp"
+  },
+  {
+    "id": 38,
+    "slug": "ready-to-wear-14",
+    "name": "Champagne Zayla Sequin Dress",
+    "price": 23000,
+    "description": "A glamorous champagne-coloured outfit with decorative detailing.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-14.webp"
+  },
+  {
+    "id": 39,
+    "slug": "ready-to-wear-15",
+    "name": "Golden Print Piece",
+    "price": 35000,
+    "description": "A coordinated two-piece outfit with a stylish golden print.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-15.webp"
+  },
+  {
+    "id": 40,
+    "slug": "ready-to-wear-16",
+    "name": "Nala Pink Fabric Detail",
+    "price": 25000,
+    "description": "A pink fabric design showcasing a soft and feminine style.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-16.webp"
+  },
+  {
+    "id": 41,
+    "slug": "ready-to-wear-17",
+    "name": "Nala Blush Princess Gown",
+    "price": 35000,
+    "description": "A graceful blush pink gown with a flowing princess-inspired design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-17.webp"
+  },
+  {
+    "id": 42,
+    "slug": "ready-to-wear-18",
+    "name": "Roselle Charm Dress",
+    "price": 30000,
+    "description": "A charming floral dress with a colourful and feminine appearance.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-18.webp"
+  },
+  {
+    "id": 43,
+    "slug": "ready-to-wear-19",
+    "name": "Rosewood Kaftan",
+    "price": 15000,
+    "description": "A relaxed rosewood kaftan with an elegant modest silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-19.webp"
+  },
+  {
+    "id": 44,
+    "slug": "ready-to-wear-20",
+    "name": "Grey Gathered Dress",
+    "price": 30000,
+    "description": "A grey outfit with a gathered design and relaxed fit.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-20.webp"
+  },
+  {
+    "id": 45,
+    "slug": "ready-to-wear-21",
+    "name": "Royal Blue Kimono Modest Dress",
+    "price": 15000,
+    "description": "A graceful royal blue outfit with a modest full-length design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-21.webp"
+  },
+  {
+    "id": 46,
+    "slug": "ready-to-wear-22",
+    "name": "White Draped Gown",
+    "price": 30000,
+    "description": "A flowing white gown with a softly draped silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-22.webp"
+  },
+  {
+    "id": 47,
+    "slug": "ready-to-wear-23",
+    "name": "Sky Blue Occasion Dress",
+    "price": 32000,
+    "description": "A lovely sky blue dress suitable for elegant occasions.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-23.webp"
+  },
+  {
+    "id": 48,
+    "slug": "ready-to-wear-24",
+    "name": "Turquoise Elegance Dress",
+    "price": 30000,
+    "description": "A vibrant turquoise dress with a graceful full-length design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-24.webp"
+  },
+  {
+    "id": 49,
+    "slug": "ready-to-wear-25",
+    "name": "Champagne Pleated Gown",
+    "price": 35000,
+    "description": "An elegant champagne-coloured gown featuring a pleated design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-25.webp"
+  },
+  {
+    "id": 50,
+    "slug": "ready-to-wear-26",
+    "name": "Lemon Glow Kimono Kaftan",
+    "price": 15000,
+    "description": "A bright lemon-yellow kaftan with a relaxed modest fit.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-26.webp"
+  },
+  {
+    "id": 51,
+    "slug": "ready-to-wear-27",
+    "name": "Nova Sunshinе Piece",
+    "price": 35000,
+    "description": "A coordinated yellow outfit with a stylish matching design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-27.webp"
+  },
+  {
+    "id": 52,
+    "slug": "ready-to-wear-28",
+    "name": "Nala Mocha Piece",
+    "price": 35000,
+    "description": "A coordinated mocha-coloured outfit with an elegant appearance.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-28.webp"
+  },
+  {
+    "id": 53,
+    "slug": "ready-to-wear-29",
+    "name": "Roya Rust Red Maxi Gown",
+    "price": 35000,
+    "description": "A rich rust-red maxi gown with a flowing silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-29.webp"
+  },
+  {
+    "id": 54,
+    "slug": "ready-to-wear-30",
+    "name": "Emerald and Gold Set",
+    "price": 40000,
+    "description": "A striking coordinated outfit combining emerald and gold tones.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-30.webp"
+  },
+  {
+    "id": 55,
+    "slug": "ready-to-wear-31",
+    "name": "Nova Rose Pink Maxi Gown",
+    "price": 35000,
+    "description": "A beautiful rose pink maxi gown with an elegant flowing design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-31.webp"
+  },
+  {
+    "id": 56,
+    "slug": "ready-to-wear-32",
+    "name": "Royale Lilac Lavender Layered Dress",
+    "price": 35000,
+    "description": "A graceful lavender dress featuring a layered silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-32.webp"
+  },
+  {
+    "id": 57,
+    "slug": "ready-to-wear-33",
+    "name": "Soft Yellow Occasion Gown",
+    "price": 35000,
+    "description": "A soft yellow gown with an elegant full-length design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-33.webp"
+  },
+  {
+    "id": 58,
+    "slug": "ready-to-wear-34",
+    "name": "Pink Princess Gown",
+    "price": 35000,
+    "description": "A flowing pink gown with a graceful princess-inspired silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-34.webp"
+  },
+  {
+    "id": 59,
+    "slug": "ready-to-wear-35",
+    "name": "Champagne Luxe Gown",
+    "price": 40000,
+    "description": "A sophisticated champagne-coloured gown with elegant detailing.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-35.webp"
+  },
+  {
+    "id": 60,
+    "slug": "ready-to-wear-36",
+    "name": "Silver Grey Gathered Dress",
+    "price": 30000,
+    "description": "A stylish silver-grey dress with a gathered design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-36.webp"
+  },
+  {
+    "id": 61,
+    "slug": "ready-to-wear-37",
+    "name": "Nova Blush Pink Collection",
+    "price": 35000,
+    "description": "A beautiful blush pink outfit with a flowing feminine design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-37.webp"
+  },
+  {
+    "id": 62,
+    "slug": "ready-to-wear-38",
+    "name": "Turquoise Pleated Dress",
+    "price": 30000,
+    "description": "A vibrant turquoise dress featuring a pleated silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-38.webp"
+  },
+  {
+    "id": 63,
+    "slug": "ready-to-wear-39",
+    "name": "Nala Mocha Piece",
+    "price": 35000,
+    "description": "A coordinated mocha outfit with a sophisticated appearance.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-39.webp"
+  },
+  {
+    "id": 64,
+    "slug": "ready-to-wear-40",
+    "name": "Royale Lavender Layered Gown",
+    "price": 35000,
+    "description": "A beautiful lavender gown featuring a layered flowing design.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-40.webp"
+  },
+  {
+    "id": 65,
+    "slug": "ready-to-wear-41",
+    "name": "Nova Lemon Yellow Maxi Gown",
+    "price": 35000,
+    "description": "A bright lemon-yellow maxi gown with an elegant full-length silhouette.",
+    "category": "Ready to Wear",
+    "image": "/images/products/ready-to-wear-41.webp"
+  }
+]
