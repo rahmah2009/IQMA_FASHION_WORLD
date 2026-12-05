@@ -37,6 +37,7 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState(null);
   const [notice, setNotice] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -178,7 +179,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-left text-sm">
-                <thead className="bg-[#faf7f5] text-xs uppercase tracking-wider text-[#292522]/50"><tr><th className="px-5 py-3 font-medium">Order</th><th className="px-5 py-3 font-medium">Customer</th><th className="px-5 py-3 font-medium">Date</th><th className="px-5 py-3 font-medium">Total</th><th className="px-5 py-3 font-medium">Status</th><th className="px-5 py-3 font-medium">Update</th></tr></thead>
+                <thead className="bg-[#faf7f5] text-xs uppercase tracking-wider text-[#292522]/50"><tr><th className="px-5 py-3 font-medium">Order</th><th className="px-5 py-3 font-medium">Customer</th><th className="px-5 py-3 font-medium">Date</th><th className="px-5 py-3 font-medium">Total</th><th className="px-5 py-3 font-medium">Status</th><th className="px-5 py-3 font-medium">Update</th><th className="px-5 py-3 font-medium">Details</th></tr></thead>
                 <tbody className="divide-y divide-[#512b3a]/6">
                   {filteredOrders.map((order) => <tr key={order.id} className="hover:bg-[#faf7f5]/70">
                     <td className="px-5 py-4"><p className="font-medium text-[#512b3a]">{order.order_number}</p><p className="mt-1 text-xs text-[#292522]/45">{order.items?.length || 0} item(s)</p></td>
@@ -186,9 +187,9 @@ export default function AdminDashboardPage() {
                     <td className="px-5 py-4 text-[#292522]/60">{date(order.created_at)}</td>
                     <td className="px-5 py-4 font-medium">{money(order.total)}</td>
                     <td className="px-5 py-4"><span className="rounded-full bg-[#f5f0ec] px-3 py-1.5 text-xs capitalize text-[#512b3a]">{order.status}</span></td>
-                    <td className="px-5 py-4"><select aria-label={`Update ${order.order_number} status`} disabled={updating === order.id} value={order.status} onChange={(e) => updateStatus(order, e.target.value)} className="rounded-lg border border-[#512b3a]/15 bg-white px-2.5 py-2 text-xs capitalize outline-none focus:border-[#987080] disabled:opacity-50">{STATUSES.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></td>
+                    <td className="px-5 py-4"><select aria-label={`Update ${order.order_number} status`} disabled={updating === order.id} value={order.status} onChange={(e) => updateStatus(order, e.target.value)} className="rounded-lg border border-[#512b3a]/15 bg-white px-2.5 py-2 text-xs capitalize outline-none focus:border-[#987080] disabled:opacity-50">{STATUSES.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></td><td className="px-5 py-4"><button onClick={() => setSelectedOrder(order)} className="rounded-lg border border-[#512b3a]/15 px-3 py-2 text-xs text-[#512b3a] hover:bg-[#f5f0ec]">View</button></td>
                   </tr>)}
-                  {!loading && filteredOrders.length === 0 && <tr><td colSpan="6" className="px-5 py-12 text-center text-sm text-[#292522]/50">No matching orders yet.</td></tr>}
+                  {!loading && filteredOrders.length === 0 && <tr><td colSpan="7" className="px-5 py-12 text-center text-sm text-[#292522]/50">No matching orders yet.</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -206,6 +207,7 @@ export default function AdminDashboardPage() {
             </div>
           </section>
 
+          {selectedOrder && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#24151c]/60 p-4" role="dialog" aria-modal="true" aria-label={`Order ${selectedOrder.order_number} details`}><div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-xl sm:p-7"><div className="flex items-start justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.18em] text-[#987080]">Order details</p><h2 className="mt-2 text-xl font-semibold text-[#512b3a]">{selectedOrder.order_number}</h2></div><button onClick={() => setSelectedOrder(null)} className="rounded-lg border border-[#512b3a]/15 px-3 py-2 text-sm text-[#512b3a]">Close</button></div><div className="mt-6 grid gap-4 rounded-xl bg-[#faf7f5] p-4 sm:grid-cols-2"><div><p className="text-xs text-[#292522]/50">Customer</p><p className="mt-1 text-sm font-medium">{selectedOrder.full_name}</p><p className="mt-1 text-sm text-[#292522]/70">{selectedOrder.email}</p><p className="mt-1 text-sm text-[#292522]/70">{selectedOrder.phone}</p></div><div><p className="text-xs text-[#292522]/50">Delivery address</p><p className="mt-1 whitespace-pre-wrap text-sm">{selectedOrder.delivery_address}</p></div></div><h3 className="mt-6 font-semibold text-[#512b3a]">Items</h3><div className="mt-3 divide-y divide-[#512b3a]/8">{(selectedOrder.items || []).map((item) => <div key={item.id} className="flex justify-between gap-4 py-3 text-sm"><div><p className="font-medium">{item.product_name}</p><p className="mt-1 text-xs text-[#292522]/50">Qty {item.quantity} × {money(item.unit_price)}</p></div><p className="font-medium">{money(item.line_total)}</p></div>)}</div><div className="mt-4 space-y-2 border-t border-[#512b3a]/10 pt-4 text-sm"><div className="flex justify-between"><span className="text-[#292522]/60">Subtotal</span><span>{money(selectedOrder.subtotal)}</span></div><div className="flex justify-between"><span className="text-[#292522]/60">Delivery</span><span>{money(selectedOrder.delivery_fee)}</span></div><div className="flex justify-between text-base font-semibold text-[#512b3a]"><span>Total</span><span>{money(selectedOrder.total)}</span></div></div></div></div>}
           <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-[#292522]/45"><p>IQMA Fashion World · Staff workspace</p><Link href="/" className="flex items-center gap-1 hover:text-[#512b3a]">Open storefront <ArrowUpRight size={13}/></Link></footer>
         </section>
       </div>
