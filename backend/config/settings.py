@@ -80,7 +80,7 @@ else:
 
 CORS_ALLOWED_ORIGIN_REGEXES = [
     # Allow Vercel preview deployments for this project/team; immutable preview URLs change per commit.
-    r"^https://iqma-fashion-world(?:-[a-z0-9-]+)?-rahmahs-projects-d6738360\\.vercel\\.app$",
+    r"^https://iqma-fashion-world(?:-[a-z0-9-]+)?-rahmahs-projects-d6738360\.vercel\.app$",
 ]
 
 CORS_ALLOWED_ORIGINS = [
