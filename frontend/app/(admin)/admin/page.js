@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   LayoutDashboard, Package, Mail, RefreshCw, Search, LogOut,
-  ShoppingBag, Clock3, Truck, CheckCircle2, Banknote, ArrowUpRight,
+  ShoppingBag, Clock3, Truck, Banknote, ArrowUpRight,
   Eye, Check, AlertCircle,
 } from "lucide-react";
 import { apiRequest } from "@/services/api";
