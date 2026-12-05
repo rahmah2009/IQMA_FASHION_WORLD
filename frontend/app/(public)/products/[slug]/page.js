@@ -9,7 +9,15 @@ import { apiRequest, normaliseProduct } from "@/services/api";
 import AddToCartButton from "@/components/storefront/AddToCartButton";
 
 function ProductDetailsContent() {
-  const { slug } = useParams();
+  const params = useParams();
+  const rawSlug = params.slug;
+  const slug = (() => {
+    try {
+      return decodeURIComponent(rawSlug);
+    } catch {
+      return rawSlug;
+    }
+  })();
   const [product, setProduct] = useState(() => localProducts.find((item) => item.slug === slug) || null);
   const [loading, setLoading] = useState(true);
 
