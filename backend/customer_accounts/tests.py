@@ -5,7 +5,7 @@ from rest_framework.test import APIClient
 
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-    NEW_ACCOUNT_NOTIFICATION_EMAIL="rahmah002@gmail.com",
+    NEW_ACCOUNT_NOTIFICATION_EMAIL="muhammad.rahmah002@gmail.com",
 )
 class CustomerRegistrationNotificationTests(TestCase):
     def setUp(self):
@@ -26,7 +26,7 @@ class CustomerRegistrationNotificationTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(len(mail.outbox), 1)
         message = mail.outbox[0]
-        self.assertEqual(message.to, ["rahmah002@gmail.com"])
+        self.assertEqual(message.to, ["muhammad.rahmah002@gmail.com"])
         self.assertIn("new_customer_test", message.body)
         self.assertIn("newcustomer@example.com", message.body)
         self.assertNotIn("SecureTestPass!829", message.body)
