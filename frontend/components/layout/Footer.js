@@ -40,7 +40,10 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 max-w-7xl border-t border-cream/20 pt-6 text-center text-xs text-cream/60">
-        © 2026 IQMA Fashion World. All rights reserved.
+        <p>© 2026 IQMA Fashion World. All rights reserved.</p>
+        <Link href="/admin" className="mt-2 inline-block text-cream/40 transition-colors hover:text-cream/70">
+          Staff access
+        </Link>
       </div>
     </footer>
   );
