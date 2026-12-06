@@ -126,7 +126,7 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "IQMA Fashion World <no-rep
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "")
 NEW_ACCOUNT_NOTIFICATION_EMAIL = os.getenv(
     "NEW_ACCOUNT_NOTIFICATION_EMAIL",
-    "rahmah002@gmail.com",
+    "muhammad.rahmah002@gmail.com",
 )
 
 REST_FRAMEWORK = {
