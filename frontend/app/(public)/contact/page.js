@@ -260,15 +260,21 @@ export default function ContactPage() {
 
                         <button
                             type="submit"
-                            className="w-full bg-plum px-8 py-4 text-sm font-medium text-cream transition-colors hover:bg-mauve"
+                            disabled={submitting}
+                            className="w-full bg-plum px-8 py-4 text-sm font-medium text-cream transition-colors hover:bg-mauve disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                            Send Message
+                            {submitting ? "Sending..." : "Send Message"}
                         </button>
 
-                        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}\n\n                        {submitted && (
-                            <p className="text-sm font-medium text-plum">
-                                Your form is working! Message delivery will
-                                be available once we connect the backend.
+                        {error && (
+                            <p role="alert" className="text-sm text-red-700">
+                                {error}
+                            </p>
+                        )}
+
+                        {submitted && (
+                            <p role="status" aria-live="polite" className="text-sm font-medium text-plum">
+                                Thank you! Your message has been received. We&apos;ll be in touch soon.
                             </p>
                         )}
                     </form>
