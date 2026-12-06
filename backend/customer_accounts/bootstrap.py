@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
+from django.db.migrations.recorder import MigrationRecorder
 from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
@@ -89,7 +90,12 @@ def bootstrap_admin(request):
 
     try:
         with transaction.atomic():
-            if User.objects.select_for_update().filter(is_superuser=True).exists():
+            # Lock an existing migration row so concurrent first-admin requests
+            # serialize even when the superuser table is still empty.
+            lock_row = MigrationRecorder.Migration.objects.select_for_update().order_by("id").first()
+            if lock_row is None:
+                return page("Admin setup is temporarily unavailable. Contact the site administrator.", 503)
+            if User.objects.filter(is_superuser=True).exists():
                 return page("Admin setup has already been completed.", 410)
             User.objects.create_superuser(username=username, email=email, password=password)
     except IntegrityError:
