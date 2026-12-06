@@ -9,8 +9,8 @@ const contactOptions = [
         title: "WhatsApp",
         description:
             "Reach out to us directly for enquiries and assistance with your orders.",
-        label: "+234 706 917 8897",
-        href: "https://wa.me/2347069178897",
+        label: "+234 911 277 3600",
+        href: "https://wa.me/2349112773600",
         action: "Chat with us",
     },
     {
@@ -43,6 +43,7 @@ export default function ContactPage() {
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+    const [whatsappUrl, setWhatsappUrl] = useState("");
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -53,6 +54,7 @@ export default function ContactPage() {
         }));
 
         setSubmitted(false);
+        setWhatsappUrl("");
     }
 
     async function handleSubmit(event) {
@@ -60,8 +62,10 @@ export default function ContactPage() {
         setSubmitting(true);
         setError("");
         setSubmitted(false);
+        setWhatsappUrl("");
 
         try {
+            const enquiry = { ...formData };
             await apiRequest("/api/orders/contact/", {
                 method: "POST",
                 body: JSON.stringify({
@@ -73,6 +77,17 @@ export default function ContactPage() {
                 }),
             });
             setSubmitted(true);
+            const whatsappMessage = [
+                "Hello IQMA Fashion World, I just submitted an enquiry through your website.",
+                "",
+                `Name: ${enquiry.fullName}`,
+                `Email: ${enquiry.email || "Not provided"}`,
+                `Phone: ${enquiry.phone || "Not provided"}`,
+                `Subject: ${enquiry.subject}`,
+                "",
+                enquiry.message,
+            ].join("\\n");
+            setWhatsappUrl(`https://wa.me/2349112773600?text=${encodeURIComponent(whatsappMessage)}`);
             setFormData({ fullName: "", email: "", phone: "", subject: "", message: "" });
         } catch (err) {
             setError(err.message || "Your message could not be sent. Please contact us on WhatsApp.");
@@ -273,9 +288,22 @@ export default function ContactPage() {
                         )}
 
                         {submitted && (
-                            <p role="status" aria-live="polite" className="text-sm font-medium text-plum">
-                                Thank you! Your message has been received. We&apos;ll be in touch soon.
-                            </p>
+                            <div role="status" aria-live="polite" className="space-y-3">
+                                <p className="text-sm font-medium text-plum">
+                                    Thank you! Your enquiry has been saved and is available in the admin dashboard.
+                                </p>
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex w-full items-center justify-center bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fb85a]"
+                                >
+                                    Continue to WhatsApp
+                                </a>
+                                <p className="text-xs leading-5 text-charcoal/60">
+                                    Your message is ready in WhatsApp. Tap Send there to deliver it.
+                                </p>
+                            </div>
                         )}
                     </form>
                 </div>
