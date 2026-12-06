@@ -120,10 +120,13 @@ export default function AdminDashboardPage() {
   });
 
   const stats = [
-    { label: "Total orders", value: summary?.total_orders ?? "—", icon: ShoppingBag, note: `${summary?.today_orders ?? 0} received today` },
-    { label: "Awaiting action", value: summary?.pending_orders ?? "—", icon: Clock3, note: "New orders" },
-    { label: "In progress", value: summary?.processing_orders ?? "—", icon: Truck, note: "Being prepared" },
-    { label: "Delivered revenue", value: money(summary?.total_revenue), icon: Banknote, note: "Completed orders" },
+    { label: "All orders", value: summary?.total_orders ?? "—", icon: ShoppingBag, note: "All checkout orders" },
+    { label: "Today", value: summary?.today_orders ?? "—", icon: Clock3, note: "Orders received today" },
+    { label: "This week", value: summary?.week_orders ?? "—", icon: Truck, note: "Since Monday" },
+    { label: "This month", value: summary?.month_orders ?? "—", icon: Package, note: "Calendar month to date" },
+    { label: "Active orders", value: summary?.active_orders ?? "—", icon: ShoppingBag, note: "Excludes cancellations" },
+    { label: "Cancelled", value: summary?.cancelled_orders ?? "—", icon: AlertCircle, note: "Kept in order history" },
+    { label: "Delivered revenue", value: money(summary?.total_revenue), icon: Banknote, note: "Delivered orders only" },
   ];
 
   return (
