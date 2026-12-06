@@ -84,6 +84,7 @@ export default function AdminDashboardPage() {
         recent_orders: current.recent_orders?.map((item) => item.id === updated.id ? updated : item),
       } : current);
       setNotice(`${updated.order_number} updated to ${nextStatus}.`);
+      await load();
     } catch (err) {
       setError(err.message || "Could not update order status.");
     } finally {
