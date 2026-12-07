@@ -38,7 +38,7 @@ export default function Footer() {
           © 2026 IQMA Fashion World. All rights reserved.
         </p>
         <Link
-          href="/admin"
+          href="/staff/login"
           className="rounded-full border border-cream/30 px-3 py-1 text-xs text-cream/75 transition-colors hover:border-champagne hover:text-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
           aria-label="Staff access"
         >
