@@ -16,6 +16,7 @@ export default function StaffAccessPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [currentUserId, setCurrentUserId] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -34,6 +35,12 @@ export default function StaffAccessPage() {
     if (!localStorage.getItem("iqma_token")) {
       router.replace("/staff/login?next=/admin/staff");
       return;
+    }
+    try {
+      const currentUser = JSON.parse(localStorage.getItem("iqma_user") || "null");
+      setCurrentUserId(currentUser?.id ?? null);
+    } catch {
+      setCurrentUserId(null);
     }
     load();
   }, [load, router]);
@@ -120,7 +127,7 @@ export default function StaffAccessPage() {
 
         <section className="mb-7 overflow-hidden rounded-2xl border border-[#512b3a]/8 bg-white shadow-sm">
           <div className="flex items-center gap-3 border-b border-[#512b3a]/8 p-5"><Users size={19} className="text-[#987080]"/><div><h2 className="font-semibold text-[#512b3a]">Staff accounts</h2><p className="text-sm text-[#292522]/55">Deactivate an account to revoke its access.</p></div></div>
-          <div className="overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><thead className="bg-[#faf7f5] text-xs uppercase tracking-wider text-[#292522]/50"><tr><th className="px-5 py-3">Account</th><th className="px-5 py-3">Role</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Joined</th><th className="px-5 py-3">Action</th></tr></thead><tbody className="divide-y divide-[#512b3a]/6">{data.staff.map((user) => <tr key={user.id}><td className="px-5 py-4"><p className="font-medium text-[#512b3a]">{user.username}</p><p className="mt-1 text-xs text-[#292522]/55">{user.email}</p></td><td className="px-5 py-4 capitalize">{user.role}</td><td className="px-5 py-4">{user.is_active ? "Active" : "Disabled"}</td><td className="px-5 py-4 text-xs text-[#292522]/60">{date(user.date_joined)}</td><td className="px-5 py-4"><button disabled={user.is_superuser} onClick={() => toggleAccount(user)} className="rounded-lg border border-[#512b3a]/15 px-3 py-2 text-xs text-[#512b3a] disabled:opacity-40">{user.is_active ? "Deactivate" : "Activate"}</button></td></tr>)}{!loading && data.staff.length === 0 && <tr><td colSpan="5" className="px-5 py-8 text-center text-[#292522]/50">No staff accounts found.</td></tr>}</tbody></table></div>
+          <div className="overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><thead className="bg-[#faf7f5] text-xs uppercase tracking-wider text-[#292522]/50"><tr><th className="px-5 py-3">Account</th><th className="px-5 py-3">Role</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Joined</th><th className="px-5 py-3">Action</th></tr></thead><tbody className="divide-y divide-[#512b3a]/6">{data.staff.map((user) => <tr key={user.id}><td className="px-5 py-4"><p className="font-medium text-[#512b3a]">{user.username}</p><p className="mt-1 text-xs text-[#292522]/55">{user.email}</p></td><td className="px-5 py-4 capitalize">{user.role}</td><td className="px-5 py-4">{user.is_active ? "Active" : "Disabled"}</td><td className="px-5 py-4 text-xs text-[#292522]/60">{date(user.date_joined)}</td><td className="px-5 py-4"><button disabled={String(user.id) === String(currentUserId)} onClick={() => toggleAccount(user)} className="rounded-lg border border-[#512b3a]/15 px-3 py-2 text-xs text-[#512b3a] disabled:opacity-40">{user.is_active ? "Deactivate" : "Activate"}</button></td></tr>)}{!loading && data.staff.length === 0 && <tr><td colSpan="5" className="px-5 py-8 text-center text-[#292522]/50">No staff accounts found.</td></tr>}</tbody></table></div>
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-[#512b3a]/8 bg-white shadow-sm">
