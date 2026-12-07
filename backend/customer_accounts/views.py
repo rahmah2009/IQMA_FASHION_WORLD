@@ -16,6 +16,7 @@ def customer_payload(user):
         "last_name": user.last_name,
         "is_staff": user.is_staff,
         "is_superuser": user.is_superuser,
+        "role": "owner" if user.is_superuser else ("admin" if user.groups.filter(name="IQMA Admins").exists() else ("staff" if user.is_staff else "customer")),
     }
 
 
