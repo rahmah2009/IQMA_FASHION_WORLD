@@ -1,7 +1,7 @@
 from decimal import Decimal, InvalidOperation
 from django.utils.text import slugify
 from rest_framework import status
-from rest_framework.permissions import IsAdminUser
+from customer_accounts.permissions import IsIQMAAdmin
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .models import Category, Product
@@ -17,7 +17,7 @@ def product_payload(product):
     }
 
 class AdminProductListView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
     def get(self, request):
         products = Product.objects.select_related("category").prefetch_related("variants").order_by("name")
         search = request.query_params.get("search", "").strip()
@@ -43,7 +43,7 @@ class AdminProductListView(APIView):
         return Response(product_payload(product), status=status.HTTP_201_CREATED)
 
 class AdminProductDetailView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
     def patch(self, request, pk):
         product = Product.objects.select_related("category").prefetch_related("variants").filter(pk=pk).first()
         if not product:
@@ -71,6 +71,6 @@ class AdminProductDetailView(APIView):
         return Response(product_payload(product))
 
 class AdminCategoryListView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
     def get(self, request):
         return Response([{"id": c.id, "name": c.name, "slug": c.slug} for c in Category.objects.order_by("name")])
