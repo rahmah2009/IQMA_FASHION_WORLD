@@ -23,7 +23,7 @@ export default function StaffLoginPage() {
         body: JSON.stringify(form),
       });
 
-      if (!result.user?.is_staff && !result.user?.is_superuser) {
+      if (!["owner", "admin"].includes(result.user?.role)) {
         setError("This account does not have staff access. Please use an authorised staff account.");
         return;
       }
