@@ -45,7 +45,7 @@ export default function AdminProductsPage() {
 
   useEffect(() => {
     if (!localStorage.getItem("iqma_token")) {
-      router.replace("/login?next=/admin/products");
+      router.replace("/staff/login?next=/admin/products");
       return;
     }
     load();
