@@ -163,5 +163,6 @@ class AcceptStaffInvitationView(APIView):
             "user": {
                 "id": user.id, "username": user.username, "email": user.email,
                 "is_staff": user.is_staff, "is_superuser": user.is_superuser,
+                "role": item.role,
             },
         }, status=status.HTTP_201_CREATED)
