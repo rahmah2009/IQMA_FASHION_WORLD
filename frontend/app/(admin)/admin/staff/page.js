@@ -10,7 +10,7 @@ export default function StaffAccessPage() {
   const router = useRouter();
   const [data, setData] = useState({ staff: [], invitations: [] });
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("staff");
+  const [role, setRole] = useState("admin");
   const [inviteUrl, setInviteUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
