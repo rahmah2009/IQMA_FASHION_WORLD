@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.contrib.auth.password_validation import validate_password
@@ -43,7 +44,7 @@ class StaffManagementView(APIView):
             "staff": [{
                 "id": user.id, "username": user.username, "email": user.email,
                 "is_active": user.is_active, "is_superuser": user.is_superuser,
-                "role": "owner" if user.is_superuser else "staff",
+                "role": "owner" if user.is_superuser else ("admin" if user.groups.filter(name="IQMA Admins").exists() else "staff"),
                 "date_joined": user.date_joined,
             } for user in staff],
             "invitations": [invitation_payload(item) for item in StaffInvitation.objects.all()[:50]],
@@ -146,6 +147,12 @@ class AcceptStaffInvitationView(APIView):
             except ValidationError as exc:
                 return Response({"detail": " ".join(exc.messages)}, status=status.HTTP_400_BAD_REQUEST)
             user.save()
+            if item.role == "admin":
+                group, _ = Group.objects.get_or_create(name="IQMA Admins")
+                user.groups.add(group)
+            elif item.role == "staff":
+                group, _ = Group.objects.get_or_create(name="IQMA Staff")
+                user.groups.add(group)
             item.used_at = now
             item.save(update_fields=["used_at"])
             token, _ = Token.objects.get_or_create(user=user)
