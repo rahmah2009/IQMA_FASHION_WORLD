@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Package, ShoppingBag, ArrowRight, Eye } from "lucide-react";
+import { Package, ShoppingBag, ArrowRight, Eye, XCircle } from "lucide-react";
 import { apiRequest } from "@/services/api";
 
 export default function OrdersPage() {
@@ -11,6 +11,8 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cancelling, setCancelling] = useState(null);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!localStorage.getItem("iqma_token")) {
@@ -34,6 +36,22 @@ export default function OrdersPage() {
       active = false;
     };
   }, [router]);
+
+  async function cancelOrder(order) {
+    if (!window.confirm(`Cancel order ${order.order_number}? This cannot be undone.`)) return;
+    setCancelling(order.id);
+    setError("");
+    setNotice("");
+    try {
+      const updated = await apiRequest(`/api/orders/my-orders/${order.id}/cancel/`, { method: "POST" });
+      setOrders((current) => current.map((item) => item.id === updated.id ? updated : item));
+      setNotice(`${updated.order_number} has been cancelled.`);
+    } catch (err) {
+      setError(err.message || "We could not cancel this order.");
+    } finally {
+      setCancelling(null);
+    }
+  }
 
   function getStatusStyle(status) {
     const styles = {
@@ -67,6 +85,8 @@ export default function OrdersPage() {
           {error}
         </div>
       )}
+
+      {notice && <p role="status" className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800">{notice}</p>}
 
       <section className="space-y-4">
         {orders.length === 0 ? (
@@ -115,7 +135,12 @@ export default function OrdersPage() {
                 </div>
               </div>
 
-              <div className="mt-5 flex justify-end border-t border-cream pt-4">
+              <div className="mt-5 flex flex-wrap justify-end gap-4 border-t border-cream pt-4">
+                {["received", "processing"].includes(order.status) && (
+                  <button type="button" onClick={() => cancelOrder(order)} disabled={cancelling === order.id} className="inline-flex items-center gap-2 text-sm font-medium text-red-600 transition hover:text-red-800 disabled:opacity-50">
+                    <XCircle size={17} /> {cancelling === order.id ? "Cancelling..." : "Cancel order"}
+                  </button>
+                )}
                 <Link
                   href={`/account/orders/${order.order_number}`}
                   className="inline-flex items-center gap-2 text-sm font-medium text-mauve transition hover:text-plum"

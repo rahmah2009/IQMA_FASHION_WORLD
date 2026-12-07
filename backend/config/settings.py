@@ -124,6 +124,10 @@ EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "IQMA Fashion World <no-reply@iqmafashionworld.com>")
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "")
+NEW_ACCOUNT_NOTIFICATION_EMAIL = os.getenv(
+    "NEW_ACCOUNT_NOTIFICATION_EMAIL",
+    "muhammad.rahmah002@gmail.com",
+)
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

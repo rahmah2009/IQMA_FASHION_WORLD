@@ -92,6 +92,13 @@ export default function AccountLayout({ children }) {
 
                 {/* Page heading */}
                 <div className="mb-10">
+                    <Link
+                        href="/"
+                        className="mb-6 inline-flex items-center gap-2 rounded-full border border-plum/15 px-4 py-2 text-sm font-medium text-plum transition-colors hover:border-plum hover:bg-cream/50"
+                    >
+                        <span aria-hidden="true">←</span>
+                        Back to Store
+                    </Link>
                     <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-mauve">
                         IQMA Fashion World
                     </p>
