@@ -53,7 +53,7 @@ export default function AdminDashboardPage() {
       setMessages(Array.isArray(inbox) ? inbox : []);
     } catch (err) {
       if (err.message?.toLowerCase().includes("authentication") || err.message?.toLowerCase().includes("credentials")) {
-        router.replace("/login?next=/admin");
+        router.replace("/staff/login?next=/admin");
         return;
       }
       setError(err.message || "Could not load admin data.");
@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     if (!localStorage.getItem("iqma_token")) {
-      router.replace("/login?next=/admin");
+      router.replace("/staff/login?next=/admin");
       return;
     }
     load();
