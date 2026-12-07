@@ -109,7 +109,7 @@ export default function AdminDashboardPage() {
     localStorage.removeItem("iqma_token");
     localStorage.removeItem("iqma_user");
     window.dispatchEvent(new Event("iqma-auth-changed"));
-    router.replace("/login");
+    router.replace("/staff/login");
   }
 
   const filteredOrders = orders.filter((order) => {
