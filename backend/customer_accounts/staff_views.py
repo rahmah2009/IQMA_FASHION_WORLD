@@ -6,6 +6,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from django.utils import timezone
 from rest_framework import status
@@ -139,6 +140,7 @@ class AcceptStaffInvitationView(APIView):
                     username=username, email=email, is_staff=True,
                     is_superuser=item.role == "owner",
                 )
+                validate_password(password, user=user)
                 user.set_password(password)
                 user.full_clean(exclude=["last_login"])
             except ValidationError as exc:
