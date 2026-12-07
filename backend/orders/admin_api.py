@@ -4,7 +4,7 @@ from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.permissions import IsAdminUser
+from customer_accounts.permissions import IsIQMAAdmin
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -13,7 +13,7 @@ from .serializers import OrderSerializer
 
 
 class AdminDashboardView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
 
     def get(self, request):
         orders = Order.objects.all()
@@ -43,7 +43,7 @@ class AdminDashboardView(APIView):
 
 
 class AdminOrderListView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
 
     def get(self, request):
         from django.db.models import Q
@@ -58,7 +58,7 @@ class AdminOrderListView(APIView):
 
 
 class AdminOrderStatusView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
 
     def patch(self, request, pk):
         new_status = request.data.get("status")
@@ -80,7 +80,7 @@ class AdminOrderStatusView(APIView):
 
 
 class AdminMessageListView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
 
     def get(self, request):
         messages = ContactMessage.objects.all().order_by("-created_at")[:200]
@@ -88,7 +88,7 @@ class AdminMessageListView(APIView):
 
 
 class AdminMessageReadView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsIQMAAdmin]
 
     def patch(self, request, pk):
         message = ContactMessage.objects.filter(pk=pk).first()
